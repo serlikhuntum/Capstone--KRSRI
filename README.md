@@ -1,6 +1,6 @@
 # Hexapod SAR Robot — CoP (Center of Pressure) & Tripod Gait
 
-Robot hexapod (6 kaki, 18 servo) berbasis ROS untuk aplikasi *Search and Rescue* (deteksi korban via kamera), dilengkapi sistem sensor tekanan kaki (FSR) untuk menghitung **Center of Pressure (CoP)** secara real-time dan memvisualisasikannya di RViz, memvalidasi kualitas pola jalan **tripod gait**.
+Robot hexapod (6 kaki, 18 servo) dilengkapi sistem sensor tekanan kaki (FSR) untuk menghitung **Center of Pressure (CoP)** secara real-time dan memvisualisasikannya di RViz, memvalidasi kualitas pola jalan **tripod gait**.
 
 ## Fitur
 - Gait **tripod** 6 kaki (3 kaki menapak bergantian membentuk segitiga tumpu).
