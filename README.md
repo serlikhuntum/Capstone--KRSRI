@@ -3,8 +3,10 @@
 Hexapod SAR Robot — CoP (Center of Pressure) & Tripod Gait
 Robot hexapod (6 kaki, 18 servo) berbasis ROS untuk aplikasi Search and Rescue (deteksi korban via kamera), dilengkapi sistem sensor tekanan kaki (FSR) untuk menghitung Center of Pressure (CoP) secara real-time dan memvisualisasikannya di RViz, guna memvalidasi kualitas pola jalan tripod gait.
 
-Massa robot acuan: 3.11 kg (dipakai untuk konversi tegangan sensor → Newton, lihat foot_filter.h).
+Massa robot acuan: 3.11 kg (dipakai untuk konversi tegangan sensor → Newton, lihat foot_filter.h)
+
 FSR x6 → ADS1115 → foot_runner.h (node "sensor" / "foot_force_node")
+
                        → /foot_force   (tegangan mentah, V)
                        → /foot_state   (gaya N + status kontak per kaki, via foot_filter.h)
                                 │
@@ -15,28 +17,42 @@ FSR x6 → ADS1115 → foot_runner.h (node "sensor" / "foot_force_node")
         → /leg_phase (fase ayun/tumpu)     → /cop/xy        (Float32MultiArray: x_mm,y_mm,F_total,valid,n_kaki)
         → /tmp/cop_log.csv                 → /cop/point     (PointStamped)
 
+  
+
 # Struktur Package 
-src/expo/
-  src/
-    sensor.cpp            - node "sensor": IMU + VL53L0X + IR + servo + FSR (dipakai expo.launch)
-    foot_force_node.cpp   - node khusus FSR saja, tanpa IMU/kamera (dipakai cop.launch)
-    subbb.cpp             - node gait utama (tripod walk, kontrol servo Dynamixel, tombol fisik)
-    korbannn.cpp          - deteksi korban (kamera + jetson-inference)
-    servopubb.cpp / servosubb.cpp / stopp.cpp / publish.cpp
-    kalibrasi_kaki.cpp    - tool CLI kalibrasi awal sensor FSR (v0, k per kaki)
-    test_foot.cpp         - tool cek pemetaan kaki sensor
-  include/
-    foot_filter.h         - pengolah sinyal FSR: tare, auto-zero, histeresis kontak, skala Newton
-    foot_runner.h         - loop baca sensor + publish /foot_force, /foot_state
-    inverse.cpp / inverse_header.h   - kinematika kaki, trayektori gait, cop_update()
-    foot_calib.h           - kalibrasi bawaan (v0/k) hasil kalibrasi_kaki
-  scripts/
-    cop_viz.py             - visualisasi RViz + publish /cop/xy, /cop/point
-    cop_setup.py           - wizard kalibrasi: TARE -> ACUAN BERDIRI -> cek rata
-  launch/
-    expo.launch             - program lengkap (sensor + subbb + korbannn + cop_viz + rosbridge)
-    cop.launch               - khusus uji CoP (foot_force_node + subbb + cop_viz [+ rviz opsional])
-  rviz/cop.rviz                - konfigurasi RViz siap pakai
+Folder	File	Keterangan
+
+src/ sensor.cpp Node sensor: IMU + VL53L0X + IR + servo + FSR (dipakai expo.launch)
+
+src/	foot_force_node.cpp	Node khusus FSR saja, tanpa IMU/kamera (dipakai cop.launch)
+
+src/	subbb.cpp	Node gait utama (tripod walk, kontrol servo Dynamixel, tombol fisik)
+
+src/	korbannn.cpp	Deteksi korban (kamera + jetson-inference)
+
+src/	servopubb.cpp, servosubb.cpp, stopp.cpp, publish.cpp	Node pendukung servo/kontrol lain
+
+src/	kalibrasi_kaki.cpp	Tool CLI kalibrasi awal sensor FSR (v0, k per kaki)
+
+src/	test_foot.cpp	Tool cek pemetaan kaki sensor
+
+include/	foot_filter.h	Pengolah sinyal FSR: tare, auto-zero, histeresis kontak, skala Newton
+
+include/	foot_runner.h	Loop baca sensor + publish /foot_force, /foot_state
+
+include/	inverse.cpp, inverse_header.h	Kinematika kaki, trayektori gait, cop_update()
+
+include/	foot_calib.h	Kalibrasi bawaan (v0/k) hasil kalibrasi_kaki
+
+scripts/	cop_viz.py	Visualisasi RViz + publish /cop/xy, /cop/point
+
+scripts/	cop_setup.py	Wizard kalibrasi: TARE → ACUAN BERDIRI → cek rata
+
+launch/	expo.launch	Program lengkap (sensor + subbb + korbannn + cop_viz + rosbridge)
+
+launch/	cop.launch	Khusus uji CoP (foot_force_node + subbb + cop_viz [+ rviz opsional])
+
+rviz/	cop.rviz	Konfigurasi RViz siap pakai
 
 # Menjalankan Robot
 roslaunch expo expo.launch # Operasional penuh 
