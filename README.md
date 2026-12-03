@@ -100,7 +100,7 @@ Fixed Frame: `map` (TF `map → base_link` dipublish otomatis oleh `cop_viz.py`)
 ## Status & Kendala Saat Ini
 - Kalibrasi *tare* + *acuan berdiri* berhasil: selisih gaya antar-kaki saat berdiri 6 kaki rata **6.8%**, CoP di pusat (**±1 mm**).
 - Pola tripod bergantian (segitiga bersih A/B) sudah terbentuk **±62%** durasi pengujian jalan (dari 0% sebelum kalibrasi); sisanya transisi wajar saat kaki mendarat/lepas landas.
-- **Kendala terbuka**: beban di dalam satu segitiga tumpu masih berat sebelah — satu kaki (R3) menahan hingga ±3.5x beban kaki lain dalam grup tripod yang sama, meski saat berdiri 6 kaki bebannya sudah rata. Diduga titik berat (CoG) robot belum tepat di tengah saat alas tumpu menyempit jadi 3 kaki; masih diisolasi apakah penyebabnya statis (distribusi bobot komponen) atau dinamis (inersia/PID saat melangkah).
+- **Kendala terbuka**: beban di dalam satu segitiga tumpu masih berat sebelah — satu kaki (R3) menahan hingga ±3.5x beban kaki lain dalam grup tripod yang sama, meski saat berdiri 6 kaki bebannya sudah rata. 
 - Pengujian masih di lantai datar, belum mencakup rintangan.
 
 ## Rencana Pengembangan
