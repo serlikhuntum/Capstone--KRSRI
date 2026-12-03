@@ -1,0 +1,21 @@
+<launch>
+  
+ <node name="korbannn" pkg="expo" type="korbannn" output="screen">
+        <param name="network" value="/home/bf1/Documents/Jetson/victim/ssd-mobilenet.onnx" />
+        <param name="labels" value="/home/bf1/Documents/Jetson/victim/labels.txt" />
+        <param name="threshold" value="0.5" />
+        <remap from="detections" to="detections" />
+    </node>
+ <node name="subbb" pkg="expo" type="subbb" output="screen"> 
+        <param name="debounce_time" value="0.3"/> <!-- Parameter untuk debounce tombol -->
+  </node>
+  <node name="sensor" pkg="expo" type="sensor" output="screen">
+        <param name="auto_tare_on_start" value="true"/>
+  </node>
+  <!-- Visualisasi CoP di RViz (/cop/markers). Hentikan cop_node.py lama bila masih jalan. Ganti frame_id sesuai Fixed Frame RViz. -->
+  <node name="cop_viz" pkg="expo" type="cop_viz.py" output="screen">
+        <param name="frame_id" value="base_link"/>
+  </node>
+  <node pkg="rosbridge_server" type="rosbridge_websocket" name="rosbridge_websocket" output="screen">
+  </node>
+</launch>
