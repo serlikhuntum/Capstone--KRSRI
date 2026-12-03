@@ -1,19 +1,6 @@
 # Hexapod SAR Robot — CoP (Center of Pressure) & Tripod Gait
 
-Robot hexapod (6 kaki, 18 servo) berbasis ROS untuk aplikasi *Search and Rescue* (deteksi korban via kamera), dilengkapi sistem sensor tekanan kaki (FSR) untuk menghitung **Center of Pressure (CoP)** secara real-time dan memvisualisasikannya di RViz, guna memvalidasi kualitas pola jalan **tripod gait**.
-
-## Daftar Isi
-- [Fitur](#fitur)
-- [Hardware](#hardware)
-- [Arsitektur / Alur Data](#arsitektur--alur-data)
-- [Struktur Package](#struktur-package)
-- [Instalasi & Build](#instalasi--build)
-- [Menjalankan Robot](#menjalankan-robot)
-- [Kalibrasi Sensor Kaki (wajib sebelum uji CoP)](#kalibrasi-sensor-kaki-wajib-sebelum-uji-cop)
-- [Topik & Service ROS](#topik--service-ros)
-- [Visualisasi RViz](#visualisasi-rviz)
-- [Status & Kendala Saat Ini](#status--kendala-saat-ini)
-- [Rencana Pengembangan](#rencana-pengembangan)
+Robot hexapod (6 kaki, 18 servo) berbasis ROS untuk aplikasi *Search and Rescue* (deteksi korban via kamera), dilengkapi sistem sensor tekanan kaki (FSR) untuk menghitung **Center of Pressure (CoP)** secara real-time dan memvisualisasikannya di RViz, memvalidasi kualitas pola jalan **tripod gait**.
 
 ## Fitur
 - Gait **tripod** 6 kaki (3 kaki menapak bergantian membentuk segitiga tumpu).
@@ -25,17 +12,6 @@ Robot hexapod (6 kaki, 18 servo) berbasis ROS untuk aplikasi *Search and Rescue*
 - Sensor jarak (VL53L0X x4) untuk deteksi rintangan, IMU (BNO055) untuk orientasi, sensor IR untuk keamanan.
 - Jembatan web via `rosbridge_websocket` untuk integrasi dashboard/monitoring eksternal.
 - Logging CoP ke CSV (`/tmp/cop_log.csv`) untuk analisis pola gait pasca-uji.
-
-## Hardware
-| Komponen | Fungsi |
-|---|---|
-| Jetson Nano | Komputer utama (ROS node, inference kamera) |
-| 18x Servo (Dynamixel + PCA9685) | Penggerak 3 sendi x 6 kaki |
-| 6x FSR (RFP602) + ADS1115 | Sensor tekanan telapak kaki → estimasi gaya tumpu |
-| BNO055 | IMU (yaw/roll/pitch) |
-| VL53L0X x4 | Sensor jarak (rintangan) |
-| Sensor IR x2 | Deteksi objek/keamanan |
-| Kamera | Deteksi korban (SSD-MobileNet ONNX) |
 
 Massa robot acuan: **3.11 kg** (dipakai untuk konversi tegangan sensor → Newton, lihat `foot_filter.h`).
 
@@ -67,15 +43,6 @@ Urutan kaki konsisten di semua topik: **L1, L2, L3, R1, R2, R3** (+X = depan, +Y
 | `launch/` | `cop.launch` | Khusus uji CoP (foot_force_node + subbb + cop_viz [+ rviz opsional]) |
 | `rviz/` | `cop.rviz` | Konfigurasi RViz siap pakai |
 
-## Instalasi & Build
-Prasyarat: ROS (Melodic/Noetic), Jetson Nano dengan `JetsonGPIO`, `dynamixel_sdk`, `jetson-inference`/`jetson-utils`, CUDA.
-
-```bash
-cd ~/syerli_ws
-catkin_make
-source devel/setup.bash
-```
-
 ## Menjalankan Robot
 **Operasional penuh** (sensor lengkap + gait + deteksi korban + visualisasi CoP):
 ```bash
@@ -90,7 +57,6 @@ rosrun rviz rviz -d $(rospack find expo)/rviz/cop.rviz
 ```bash
 roslaunch expo cop.launch rviz:=true
 ```
-> Jangan jalankan node `sensor` (dari `expo.launch`) bersamaan dengan `foot_force_node` (dari `cop.launch`) — keduanya membaca I2C yang sama dan menerbitkan `/foot_state` yang sama.
 
 ## Kalibrasi Sensor Kaki (wajib sebelum uji CoP)
 Agar gaya ke-6 kaki terbaca rata saat berdiri datar, jalankan wizard kalibrasi setiap setelah sensor/kabel diubah:
